@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>项目 — Wenbo Han</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.page-head{max-width:1080px; margin:0 auto; padding:48px 28px 18px}
+.page-head h1{margin:0 0 8px; font-size:32px; font-weight:800; letter-spacing:-0.02em}
+.page-head p{margin:0; color:var(--muted)}
+.filter{max-width:1080px; margin:18px auto 0; padding:0 28px; display:flex; gap:8px; flex-wrap:wrap}
+.filter button{padding:6px 12px; border-radius:999px; border:1px solid var(--rule); background:var(--card-bg); color:var(--muted); font-size:13px; cursor:pointer}
+.filter button.active{background:var(--accent); color:#fff; border-color:var(--accent)}
+.grid{max-width:1080px; margin:18px auto 40px; padding:0 28px; display:grid; grid-template-columns:repeat(2,1fr); gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr} .page-head{padding:28px 18px 10px}}
+.card{
+  border:1px solid var(--rule); border-radius:14px; background:var(--card-bg); box-shadow:var(--shadow-sm);
+  overflow:hidden; display:flex; flex-direction:column; transition:transform .18s, box-shadow .18s
+}
+.card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md)}
+.card .cover{height:150px; background:var(--bg-soft); display:flex; align-items:center; justify-content:center; font-weight:800; color:var(--accent); letter-spacing:.04em; border-bottom:1px solid var(--rule)}
+.card .body{padding:18px}
+.card h3{margin:0 0 6px; font-size:18px}
+.card p{margin:0 0 10px; color:var(--muted); font-size:14px; line-height:1.7}
+.meta{font-size:12px; color:var(--faint); font-family:var(--font-mono)}
+</style>
+<script>(function(){var t=localStorage.getItem('theme'); if(t==='dark') document.documentElement.setAttribute('data-theme','dark');})();</script>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="../index.html"><span class="dot"></span>Wenbo Han</a>
+  <nav>
+    <a href="../index.html">首页</a>
+    <a href="index.html" class="active">项目</a>
+    <a href="../reports/index.html">汇报</a>
+    <a href="../about/index.html">关于</a>
+    <button id="theme-toggle" type="button">暗色</button>
+  </nav>
+</nav>
+<div class="page-head">
+  <h1>项目墙</h1>
+  <p>主站只放总览与入口，完整方案、参数、决策记录与实测数据在项目子站。按“通信SoC / 数字IC前端 / codesign”主线组织。</p>
+</div>
+<div class="filter">
+  <button class="active" data-f="all">全部</button>
+  <button data-f="lisac">LiSAC</button>
+  <button data-f="embedded">嵌入式</button>
+  <button data-f="soc">SoC / RISC-V</button>
+</div>
+<div class="grid" id="grid">
+  <article class="card" data-c="lisac" style="border-top:3px solid var(--accent)">
+    <div class="cover" style="background:linear-gradient(135deg,var(--accent-soft),var(--card-bg))">LiSAC · 6G ISAC</div>
+    <div class="body">
+      <h3>LiSAC：照明-感知-通信一体化（主项目）</h3>
+      <p>红光碳点CD-WLED + 单波段红光2×2 MIMO-OFDM + 材料感知信道 + Volterra/MLP-CNN双上板 + FPGA/PPA codesign。双论文线 TCAS-II/TVLSI。</p>
+      <div class="tags" style="margin-bottom:10px"><span class="tag">TCAS-II</span><span class="tag">TVLSI</span><span class="tag">Zynq×4</span><span class="tag">¥4804</span></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap"><a class="btn btn-primary" style="padding:8px 14px; font-size:13px" href="https://l1ghtwave1.github.io/lisac-blog/posts/lisac-project-20260825/index.html" target="_blank" rel="noopener">研报 →</a><a class="btn btn-outline" style="padding:8px 14px; font-size:13px" href="https://l1ghtwave1.github.io/lisac-blog/demo/lisac-console/dashboard.html" target="_blank" rel="noopener">演示</a></div>
+      <div class="meta" style="margin-top:10px">v3.0 融合版 · 2026-08-31 · 进行中</div>
+    </div>
+  </article>
+  <article class="card" data-c="embedded">
+    <div class="cover">STM32 · ESP32 · Flask</div>
+    <div class="body">
+      <h3>LiSAC 智能终端 · 软件系统</h3>
+      <p>STM32F103+ESP32-WROOM32：PID速度环、COBS、TCP无线桥、OTA、Flask上位机。上位机已静态化演示。</p>
+      <div class="tags" style="margin-bottom:10px"><span class="tag">FreeRTOS</span><span class="tag">COBS</span><span class="tag">Flask</span></div>
+      <a class="more" href="https://l1ghtwave1.github.io/lisac-blog/posts/lisac-20260804/index.html" target="_blank" rel="noopener">技术综述 →</a>
+      <div class="meta" style="margin-top:8px">已交付 · 演示可用</div>
+    </div>
+  </article>
+  <article class="card" data-c="soc" id="ysyx">
+    <div class="cover" style="background:linear-gradient(135deg,var(--warm-soft),var(--card-bg))">RISC-V · ysyx</div>
+    <div class="body">
+      <h3>ysyx 一生一芯 · 软核训练线</h3>
+      <p>公开课自学，不追等级。目标F+E全掌握+D核心，作为LiSAC第二阶段基础设施侧可编程控制面，与PS ARM形成对照。</p>
+      <div class="tags" style="margin-bottom:10px"><span class="tag">RISC-V</span><span class="tag">Pipeline</span><span class="tag">SoC</span></div>
+      <a class="more" href="../reports/index.html">学习笔记 →</a>
+      <div class="meta" style="margin-top:8px">进行中 · 独立作品线</div>
+    </div>
+  </article>
+  <article class="card" data-c="embedded">
+    <div class="cover">6G · 多接入</div>
+    <div class="body">
+      <h3>多接入与泛在智能（预留）</h3>
+      <p>4G/WiFi双链频谱融合测量与端-网协同闭环，属LiSAC第二阶段TVLSI交付。小车不接光，视觉在基础设施侧。</p>
+      <div class="tags" style="margin-bottom:10px"><span class="tag">ATSSS</span><span class="tag">LTE Cat.4</span></div>
+      <span class="meta">规划中 · 2027.03-06</span>
+    </div>
+  </article>
+</div>
+<footer class="site-footer"><div>© 2026 Wenbo Han · 主站与 lisac-blog 分仓部署 · GitHub Pages</div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle'); if(btn){
+    function apply(d){document.documentElement.setAttribute('data-theme',d?'dark':'light'); btn.textContent=d?'亮色':'暗色'; localStorage.setItem('theme',d?'dark':'light')}
+    apply(document.documentElement.getAttribute('data-theme')==='dark');
+    btn.addEventListener('click',function(){apply(document.documentElement.getAttribute('data-theme')!=='dark')})
+  }
+  document.querySelectorAll('.filter button').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('.filter button').forEach(x=>x.classList.remove('active')); b.classList.add('active');
+      var f=b.dataset.f; document.querySelectorAll('#grid .card').forEach(function(c){
+        c.style.display=(f==='all'||c.dataset.c===f)?'':'none';
+      })
+    })
+  })
+})();
+</script>
+</body>
+</html>

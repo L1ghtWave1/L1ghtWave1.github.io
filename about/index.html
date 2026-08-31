@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关于 — Wenbo Han</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+.wrap2{max-width:900px; margin:0 auto; padding:48px 28px 40px}
+h1{margin:0 0 8px; font-size:32px; font-weight:800}
+.muted{color:var(--muted)}
+.card{border:1px solid var(--rule); border-radius:12px; background:var(--card-bg); padding:18px; margin-top:16px}
+.card h3{margin:0 0 8px}
+ul{margin:8px 0 0; padding-left:18px; color:var(--muted); line-height:1.8}
+.kv{display:grid; grid-template-columns:140px 1fr; gap:8px; font-size:14px; line-height:1.8}
+.kv dt{color:var(--faint)}
+.kv dd{margin:0}
+@media(max-width:700px){.wrap2{padding:28px 18px 30px} .kv{grid-template-columns:1fr}}
+</style>
+<script>(function(){var t=localStorage.getItem('theme'); if(t==='dark') document.documentElement.setAttribute('data-theme','dark');})();</script>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="../index.html"><span class="dot"></span>Wenbo Han</a>
+  <nav>
+    <a href="../index.html">首页</a>
+    <a href="../projects/index.html">项目</a>
+    <a href="../reports/index.html">汇报</a>
+    <a href="index.html" class="active">关于</a>
+    <button id="theme-toggle" type="button">暗色</button>
+  </nav>
+</nav>
+<div class="wrap2">
+  <h1>关于我</h1>
+  <p class="muted">物理学本科（微电子方向）→ 085408 光电信息工程硕士（光通信）→ 通信相关数字IC前端 / codesign。VLC是当前业务载体，不是身份边界。</p>
+
+  <div class="card">
+    <h3>教育</h3>
+    <dl class="kv">
+      <dt>2024.09 - 2028.06</dt><dd>河南科技大学 · 085408 光电信息工程 · 硕士 · 独立主导 LiSAC 项目</dd>
+      <dt>本科</dt><dd>物理学 · 微电子方向 · 半导体物理/器件物理基础</dd>
+      <dt>实习</dt><dd>中科华积电 · FPGA开发（Verilog/仿真/上板）</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3>研究方向</h3>
+    <ul>
+      <li><strong>通信相关数字IC前端</strong>：PHY/基带SoC、Verilog/HLS、定点化、PS-PL、综合时序/PPA</li>
+      <li><strong>通信物理层</strong>：MIMO-OFDM、Volterra/MLP-CNN均衡、材料感知信道、IM/DD</li>
+      <li><strong>嵌入式与边缘智能</strong>：STM32/FreeRTOS、ESP32、PetaLinux、量化/稀疏/蒸馏 codesign</li>
+      <li><strong>处理器与SoC</strong>：ysyx RISC-V 软核训练，处理器-加速器协同</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>长期标签（申博接口）</h3>
+    <p class="muted" style="margin:6px 0 0; font-size:14px; line-height:1.7">communication PHY/baseband IC · wireless SoC · DNN/AI accelerator · hardware-software co-design · model-hardware co-optimization · quantization/pruning/distillation · heterogeneous SoC · RISC-V/accelerator co-design · LiSAC VLC system · ysyx</p>
+    <p style="margin:8px 0 0; font-size:12px; color:var(--faint)">不投：EDA/AI-for-EDA、纯CIM器件宏、纯RF/模拟IC、纯LLM应用</p>
+  </div>
+
+  <div class="card">
+    <h3>联系</h3>
+    <dl class="kv">
+      <dt>Email</dt><dd><a href="mailto:250320090932@stu.haust.edu.cn" style="color:var(--accent)">250320090932@stu.haust.edu.cn</a></dd>
+      <dt>GitHub</dt><dd><a href="https://github.com/L1ghtWave1" target="_blank" rel="noopener" style="color:var(--accent)">L1ghtWave1</a></dd>
+      <dt>项目站</dt><dd><a href="https://l1ghtwave1.github.io/lisac-blog/" target="_blank" rel="noopener" style="color:var(--accent)">l1ghtwave1.github.io/lisac-blog</a></dd>
+      <dt>位置</dt><dd>洛阳 · 河南科技大学</dd>
+    </dl>
+  </div>
+
+  <div class="card" style="background:var(--accent-soft); border-color:var(--accent-soft-2)">
+    <h3 style="color:var(--accent)">申博意向</h3>
+    <p class="muted" style="margin:6px 0 0; font-size:14px">2028 Fall · 第一优先：数字IC前端 / 通信SoC / 基带硬件 / codesign 强组；江浙沪985 + 中科院华东/北京为主，不预先排除华中/华南。工程博/学术博/联培/横向均为合法路径。</p>
+  </div>
+</div>
+<footer class="site-footer"><div>© 2026 Wenbo Han · About</div></footer>
+<script>
+(function(){
+  var btn=document.getElementById('theme-toggle'); if(!btn) return;
+  function apply(d){document.documentElement.setAttribute('data-theme',d?'dark':'light'); btn.textContent=d?'亮色':'暗色'; localStorage.setItem('theme',d?'dark':'light')}
+  apply(document.documentElement.getAttribute('data-theme')==='dark');
+  btn.addEventListener('click',function(){apply(document.documentElement.getAttribute('data-theme')!=='dark')})
+})();
+</script>
+</body>
+</html>

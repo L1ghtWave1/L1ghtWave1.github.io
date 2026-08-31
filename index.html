@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>韩文博 · Wenbo Han</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wrap{max-width:780px; margin:0 auto; padding:0 20px}
+.hero{padding:64px 0 32px; border-bottom:1px solid var(--rule)}
+.hero h1{margin:0 0 6px; font-size:28px; font-weight:800}
+.hero .sub{color:var(--muted); font-size:14px}
+.section{padding:28px 0; border-bottom:1px solid var(--rule)}
+.section:last-child{border:none}
+.section h2{margin:0 0 14px; font-size:18px; font-weight:700}
+.list{list-style:none; margin:0; padding:0}
+.list li{padding:10px 0; border-bottom:1px solid var(--rule); display:flex; justify-content:space-between; gap:12px}
+.list li:last-child{border:none}
+.list .t{color:var(--faint); font-family:var(--font-mono); font-size:13px; white-space:nowrap}
+.list a{color:var(--accent); font-size:14px}
+.list a:hover{text-decoration:underline}
+.card{border:1px solid var(--rule); border-radius:12px; padding:16px; background:var(--card-bg)}
+.card a{color:var(--accent); font-weight:600}
+</style>
+<script>(function(){var t=localStorage.getItem('theme'); if(t==='dark') document.documentElement.setAttribute('data-theme','dark');})();</script>
+</head>
+<body>
+<nav class="navbar">
+  <a class="brand" href="index.html"><span class="dot"></span>Wenbo Han</a>
+  <nav>
+    <a href="index.html" class="active">首页</a>
+    <a href="https://l1ghtwave1.github.io/lisac-blog/" target="_blank" rel="noopener">项目站 ↗</a>
+    <button id="theme-toggle" type="button">暗色</button>
+  </nav>
+</nav>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>韩文博 Wenbo Han</h1>
+    <div class="sub">河南科技大学 · 085408 光电信息工程 · 硕士</div>
+  </div>
+
+  <div class="section">
+    <h2>组会汇报</h2>
+    <ul class="list">
+      <li><a href="http://127.0.0.1:8002/posts/lisac-20260901/" target="_blank" rel="noopener">2026-09-01 · 组会汇报 · 项目决策与近两周工作</a><span class="t">最新</span></li>
+      <li><a href="https://l1ghtwave1.github.io/lisac-blog/posts/lisac-20260804/index.html" target="_blank" rel="noopener">2026-08-04 · 智能终端综述</a><span class="t">组会</span></li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h2>项目站</h2>
+    <div class="card">
+      <div style="font-weight:700">LiSAC · 照明-感知-通信一体化</div>
+      <div style="color:var(--muted); font-size:14px; margin:6px 0 10px">项目完整研报与上位机演示在独立子站</div>
+      <a href="https://l1ghtwave1.github.io/lisac-blog/" target="_blank" rel="noopener">进入 l1ghtwave1.github.io/lisac-blog →</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>联系</h2>
+    <div style="font-size:14px; color:var(--muted); line-height:1.8">
+      Email：<a href="mailto:250320090932@stu.haust.edu.cn" style="color:var(--accent)">250320090932@stu.haust.edu.cn</a><br>
+      GitHub：<a href="https://github.com/L1ghtWave1" target="_blank" rel="noopener" style="color:var(--accent)">L1ghtWave1</a>
+    </div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div>© 2026 Wenbo Han · l1ghtwave1.github.io · GitHub Pages</div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('theme-toggle'); if(!b) return;
+  function a(d){document.documentElement.setAttribute('data-theme',d?'dark':'light'); b.textContent=d?'亮色':'暗色'; localStorage.setItem('theme',d?'dark':'light')}
+  a(document.documentElement.getAttribute('data-theme')==='dark');
+  b.addEventListener('click',function(){a(document.documentElement.getAttribute('data-theme')!=='dark')})
+})();
+</script>
+</body>
+</html>
