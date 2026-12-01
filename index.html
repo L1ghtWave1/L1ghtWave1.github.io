@@ -1,82 +1,95 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>韩文博 · Wenbo Han</title>
-<link rel="stylesheet" href="assets/style.css">
-<style>
-.wrap{max-width:780px; margin:0 auto; padding:0 20px}
-.hero{padding:64px 0 32px; border-bottom:1px solid var(--rule)}
-.hero h1{margin:0 0 6px; font-size:28px; font-weight:800}
-.hero .sub{color:var(--muted); font-size:14px}
-.section{padding:28px 0; border-bottom:1px solid var(--rule)}
-.section:last-child{border:none}
-.section h2{margin:0 0 14px; font-size:18px; font-weight:700}
-.list{list-style:none; margin:0; padding:0}
-.list li{padding:10px 0; border-bottom:1px solid var(--rule); display:flex; justify-content:space-between; gap:12px}
-.list li:last-child{border:none}
-.list .t{color:var(--faint); font-family:var(--font-mono); font-size:13px; white-space:nowrap}
-.list a{color:var(--accent); font-size:14px}
-.list a:hover{text-decoration:underline}
-.card{border:1px solid var(--rule); border-radius:12px; padding:16px; background:var(--card-bg)}
-.card a{color:var(--accent); font-weight:600}
-</style>
-<script>(function(){var t=localStorage.getItem('theme'); if(t==='dark') document.documentElement.setAttribute('data-theme','dark');})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>韩文博 · Wenbo Han</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function () {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
 </head>
 <body>
-<nav class="navbar">
-  <a class="brand" href="index.html"><span class="dot"></span>Wenbo Han</a>
-  <nav>
-    <a href="index.html" class="active">首页</a>
-    <a href="https://l1ghtwave1.github.io/lisac-blog/" target="_blank" rel="noopener">项目站 ↗</a>
-    <button id="theme-toggle" type="button">暗色</button>
-  </nav>
-</nav>
-
-<div class="wrap">
-  <div class="hero">
-    <h1>韩文博 Wenbo Han</h1>
-    <div class="sub">河南科技大学 · 085408 光电信息工程 · 硕士</div>
-  </div>
-
-  <div class="section">
-    <h2>组会汇报</h2>
-    <ul class="list">
-      <li><a href="http://127.0.0.1:8002/posts/lisac-20260901/" target="_blank" rel="noopener">2026-09-01 · 组会汇报 · 项目决策与近两周工作</a><span class="t">最新</span></li>
-      <li><a href="https://l1ghtwave1.github.io/lisac-blog/posts/lisac-20260804/index.html" target="_blank" rel="noopener">2026-08-04 · 智能终端综述</a><span class="t">组会</span></li>
-    </ul>
-  </div>
-
-  <div class="section">
-    <h2>项目站</h2>
-    <div class="card">
-      <div style="font-weight:700">LiSAC · 照明-感知-通信一体化</div>
-      <div style="color:var(--muted); font-size:14px; margin:6px 0 10px">项目完整研报与上位机演示在独立子站</div>
-      <a href="https://l1ghtwave1.github.io/lisac-blog/" target="_blank" rel="noopener">进入 l1ghtwave1.github.io/lisac-blog →</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="site-title" href="#">Wenbo Han</a>
+      <nav class="nav">
+        <a href="#projects">项目</a>
+        <a href="#about">简况</a>
+        <a href="#contact">联系</a>
+        <button id="theme-toggle" class="theme-toggle" type="button">深色</button>
+      </nav>
     </div>
-  </div>
+  </header>
 
-  <div class="section">
-    <h2>联系</h2>
-    <div style="font-size:14px; color:var(--muted); line-height:1.8">
-      Email：<a href="mailto:250320090932@stu.haust.edu.cn" style="color:var(--accent)">250320090932@stu.haust.edu.cn</a><br>
-      GitHub：<a href="https://github.com/L1ghtWave1" target="_blank" rel="noopener" style="color:var(--accent)">L1ghtWave1</a>
-    </div>
-  </div>
-</div>
+  <main class="main">
+    <article class="sheet">
+      <section class="intro">
+        <h1>韩文博<span class="latin">Wenbo Han</span></h1>
+        <p class="subtitle">河南科技大学 · 光电信息工程硕士研究生</p>
+        <p>
+          本科读物理（微电子方向），对硬件与系统的交界地带比较感兴趣，写过 RTL、搭过电路与光路，也正在摸索嵌入式系统与小型推理模型。
+        </p>
+        <p>
+          这个主页只保留最基础的个人介绍和对外入口，具体做出来的项目和笔记之后会陆续挂到下面的列表里。
+        </p>
+      </section>
 
-<footer class="site-footer">
-  <div>© 2026 Wenbo Han · l1ghtwave1.github.io · GitHub Pages</div>
-</footer>
+      <section class="block" id="projects">
+        <h2>项目</h2>
+        <p class="block-note">具体仓库与文档接口预留在此，整理好一个放一个。</p>
+        <ul class="project-list">
+          <!-- 后续接入具体项目时，可将标题改为 <a href="...">项目名</a>，右侧 span.project-status 改为 <a href="...">源码</a> 或年份 -->
+          <li class="project-item">
+            <div class="project-main">
+              <div class="project-name">项目条目 1</div>
+              <p class="project-desc">预留位置，待代码仓库与说明文档整理完毕后填入。</p>
+            </div>
+            <span class="project-status">待更新</span>
+          </li>
+          <li class="project-item">
+            <div class="project-main">
+              <div class="project-name">项目条目 2</div>
+              <p class="project-desc">预留位置，待实验验证与仓库归档后填入。</p>
+            </div>
+            <span class="project-status">待更新</span>
+          </li>
+          <li class="project-item">
+            <div class="project-main">
+              <div class="project-name">项目条目 3</div>
+              <p class="project-desc">预留位置，后续按需要补充或增删条目。</p>
+            </div>
+            <span class="project-status">待更新</span>
+          </li>
+        </ul>
+      </section>
 
-<script>
-(function(){
-  var b=document.getElementById('theme-toggle'); if(!b) return;
-  function a(d){document.documentElement.setAttribute('data-theme',d?'dark':'light'); b.textContent=d?'亮色':'暗色'; localStorage.setItem('theme',d?'dark':'light')}
-  a(document.documentElement.getAttribute('data-theme')==='dark');
-  b.addEventListener('click',function(){a(document.documentElement.getAttribute('data-theme')!=='dark')})
-})();
-</script>
+      <section class="block" id="about">
+        <h2>简况</h2>
+        <ul class="fact-list">
+          <li><span class="fact-label">教育</span>河南科技大学 · 光电信息工程硕士在读；河南工业大学 · 物理学（微电子方向）学士</li>
+          <li><span class="fact-label">兴趣方向</span>数字逻辑与 FPGA 原型、嵌入式系统、通信基带、端侧计算架构</li>
+        </ul>
+      </section>
+
+      <section class="block" id="contact">
+        <h2>联系</h2>
+        <ul class="fact-list">
+          <li><span class="fact-label">Email</span><a class="mono" href="mailto:250320090932@stu.haust.edu.cn">250320090932@stu.haust.edu.cn</a></li>
+          <li><span class="fact-label">GitHub</span><a class="mono" href="https://github.com/L1ghtWave1" target="_blank" rel="noopener">github.com/L1ghtWave1</a></li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    © 2026 Wenbo Han · <span class="mono">l1ghtwave1.github.io</span>
+  </footer>
+
+  <script src="assets/theme.js"></script>
 </body>
 </html>
